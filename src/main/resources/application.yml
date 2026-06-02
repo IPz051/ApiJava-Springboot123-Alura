@@ -1,0 +1,6 @@
+auth0:
+  domain: "your-tenant.auth0.com"
+  audience: "https://your-api-identifier"
+  dpopMode: ALLOWED # DISABLED, ALLOWED (default), REQUIRED
+  dpopIatOffsetSeconds: 300 # 300 s (default)
+  dpopIatLeewaySeconds: 30 # 30s (default)
