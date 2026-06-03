@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import med.voll.api.dto.ConsultaDto;
 import med.voll.api.execption.ValidacaoException;
 
-@Component
+@Component("validadorHorarioAntecedencia")
 public class ValidadorHorarioAntecedencia implements ValidadorAgendamentoDeConsulta {
 
        public void validar(ConsultaDto dto) {

@@ -17,6 +17,7 @@ import med.voll.api.repository.consultaRepository;
 import med.voll.api.repository.medicoRepository;
 import med.voll.api.repository.pacienteRepository;
 import med.voll.api.validacoes.ValidadorAgendamentoDeConsulta;
+import med.voll.api.validacoes.cancelamento.ValidadorCancelamentoDeConsulta;
 
 @Service
 public class ConsultasService {
@@ -33,6 +34,9 @@ public class ConsultasService {
     @Autowired
     private List<ValidadorAgendamentoDeConsulta> validadores;
 
+    @Autowired
+    private List<ValidadorCancelamentoDeConsulta> validadoresCancelamento;
+
     public Consulta agendar(@Valid ConsultaDto dto) {
 
         if (!pacienteRepository.existsById(dto.idPaciente())) {
@@ -45,13 +49,8 @@ public class ConsultasService {
 
         var paciente = pacienteRepository.getReferenceById(dto.idPaciente());
         var medico = escolherMedico(dto);
-        if(medico == null){
-            throw new ValidacaoException("Médico não está mais ativo");
-        }
         var consulta = new Consulta(null, medico, paciente, dto.dataHora(), null);
         consultaRepository.save(consulta);
-
-        
 
         return consulta;
     }
@@ -60,6 +59,8 @@ public class ConsultasService {
         if (!consultaRepository.existsById(dto.idConsulta())) {
             throw new ValidacaoException("Id da consulta informado não existe!");
         }
+
+        validadoresCancelamento.forEach(v -> v.validar(dto));
 
         var consulta = consultaRepository.getReferenceById(dto.idConsulta());
         consulta.cancelar(motivoCancelamento.valueOf(dto.motivo()));
@@ -77,9 +78,8 @@ public class ConsultasService {
         return medicoRepository.escolherMedicoAleatorioLivreNaData(
                 dto.especialidade(),
                 dto.dataHora(),
-                PageRequest.of(0, 1)
-        ).stream()
-        .findFirst()
-        .orElseThrow(() -> new ValidacaoException("Nenhum médico disponível nessa data"));
+                PageRequest.of(0, 1)).stream()
+                .findFirst()
+                .orElseThrow(() -> new ValidacaoException("Nenhum médico disponível nessa data"));
     }
 }
