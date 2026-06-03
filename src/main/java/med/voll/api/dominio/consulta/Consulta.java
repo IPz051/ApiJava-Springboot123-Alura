@@ -23,7 +23,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
 
 @Entity
-@Table(name = "consulta")
+@Table(name = "consultas")
 @Getter
 @Setter
 @NoArgsConstructor

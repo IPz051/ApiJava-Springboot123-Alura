@@ -1,6 +1,7 @@
 package med.voll.api.repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,7 +17,7 @@ public interface medicoRepository extends JpaRepository<Medico, Long> {
     @Query("""
             select m from Medico m
             where
-            m.ativo = 1
+            m.ativo = true
             and
             m.especialidade = :especialidade
             and
@@ -25,8 +26,7 @@ public interface medicoRepository extends JpaRepository<Medico, Long> {
                     where
                     c.data = :dataHora
             )
-            order by random()
-            limit 1
+            order by function('random')
             """)
-    Medico escolherMedicoAleatorioLivreNaData(Especialidade especialidade, LocalDateTime dataHora);
+    List<Medico> escolherMedicoAleatorioLivreNaData(Especialidade especialidade, LocalDateTime dataHora, Pageable paginacao);
 }
