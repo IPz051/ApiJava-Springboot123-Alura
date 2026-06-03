@@ -27,6 +27,7 @@ public class TokenService {
                 .sign(Algorithm.HMAC256(secret));
     }
 
+
     private Instant dataExpiracao() {
         return LocalDateTime.now()
                 .plusHours(2)
