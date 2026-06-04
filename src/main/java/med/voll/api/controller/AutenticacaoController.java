@@ -5,7 +5,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,15 +25,13 @@ import med.voll.api.security.TokenService;
 public class AutenticacaoController {
 
     private final AuthenticationManager manager;
-    private final PasswordEncoder encoder;
     private final TokenService tokenService;
 
     public AutenticacaoController(
             AuthenticationManager manager,
-            PasswordEncoder encoder,
+
             TokenService tokenService) {
         this.manager = manager;
-        this.encoder = encoder;
         this.tokenService = tokenService;
     }
 

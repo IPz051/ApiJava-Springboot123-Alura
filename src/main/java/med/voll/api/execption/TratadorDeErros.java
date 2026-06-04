@@ -23,12 +23,12 @@ public class TratadorDeErros {
     }
 
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity tratarErro404() {
+    public ResponseEntity<?> tratarErro404() {
         return ResponseEntity.notFound().build();
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity tratarErro400(MethodArgumentNotValidException exception) {
+    public ResponseEntity<?> tratarErro400(MethodArgumentNotValidException exception) {
         var erros = exception.getFieldErrors();
         return ResponseEntity.badRequest()
                 .body(erros.stream().map(ErroDeValidacao::new).toList());
@@ -38,13 +38,13 @@ public class TratadorDeErros {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity tratarErroDeIntegridade() {
+    public ResponseEntity<?> tratarErroDeIntegridade() {
         return ResponseEntity.badRequest()
                 .body(new ErroDeIntegridade("Erro de integridade nos dados"));
     }
 
     @ExceptionHandler(HandlerMethodValidationException.class)
-    public ResponseEntity tratarErroValidacao(
+    public ResponseEntity<?> tratarErroValidacao(
             HandlerMethodValidationException ex) {
 
         var erros = ex.getAllErrors()

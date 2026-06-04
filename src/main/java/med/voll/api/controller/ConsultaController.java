@@ -25,15 +25,15 @@ public class ConsultaController {
 
     @PostMapping
     @Transactional
-    public ResponseEntity agendar(@RequestBody @Valid ConsultaDto dto) {
+    public ResponseEntity<?> agendar(@RequestBody @Valid ConsultaDto dto) {
         var consulta = consultasService.agendar(dto);
         return ResponseEntity.ok(new AgendamentoDto(consulta));
         
     }
-
+    
     @DeleteMapping
     @Transactional
-    public ResponseEntity cancelar(@RequestBody @Valid CancelamentoDto dto) {
+    public ResponseEntity<?> cancelar(@RequestBody @Valid CancelamentoDto dto) {
         consultasService.cancelar(dto);
         return ResponseEntity.noContent().build();
     }

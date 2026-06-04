@@ -33,7 +33,7 @@ public class PacienteController {
 
     @PostMapping
     @Transactional
-    public ResponseEntity cadastrar(@RequestBody List<PacienteDto> dados, UriComponentsBuilder uriBuilder) {
+    public ResponseEntity<?> cadastrar(@RequestBody List<PacienteDto> dados, UriComponentsBuilder uriBuilder) {
         var pacientes = repository.saveAll(dados.stream().map(Paciente::new).toList());
 
         var uri = uriBuilder.path("/pacientes/{id}")
@@ -49,14 +49,14 @@ public class PacienteController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity detalhar(@PathVariable Long id) {
+    public ResponseEntity<?> detalhar(@PathVariable Long id) {
         var paciente = repository.getReferenceById(id);
         return ResponseEntity.ok(new PacienteDetalhamentoDto(paciente));
     }
 
     @PutMapping
     @Transactional
-    public ResponseEntity atualizar(@RequestBody @Valid PacienteAtualizacaDto dados) {
+    public ResponseEntity<?> atualizar(@RequestBody @Valid PacienteAtualizacaDto dados) {
         var paciente = repository.getReferenceById(dados.id());
         paciente.atualizarInformacoes(dados);
 
@@ -65,7 +65,7 @@ public class PacienteController {
 
     @DeleteMapping("/{id}")
     @Transactional
-    public ResponseEntity remover(@PathVariable Long id) {
+    public ResponseEntity<?> remover(@PathVariable Long id) {
         var paciente = repository.getReferenceById(id);
         paciente.setAtivo(false);
         repository.save(paciente);

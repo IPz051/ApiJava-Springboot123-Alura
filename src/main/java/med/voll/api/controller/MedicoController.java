@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import med.voll.api.dto.medicos.MedicoAtualizacaoDto;
 import med.voll.api.dto.medicos.MedicoDetalhamentoDto;
@@ -25,15 +26,17 @@ import med.voll.api.dto.medicos.MedicoListagemDto;
 import med.voll.api.repository.medicoRepository;
 import med.voll.api.dominio.Medico;
 
+
 @RestController
 @RequestMapping("/medicos")
+@SecurityRequirement(name = "bearer-key")
 public class MedicoController {
     @Autowired
     private medicoRepository repository;
 
     @PostMapping
     @Transactional
-    public ResponseEntity cadastrar(@RequestBody @Valid List< MedicoDto> dados, UriComponentsBuilder uriBuilder){
+    public ResponseEntity<?> cadastrar(@RequestBody @Valid List< MedicoDto> dados, UriComponentsBuilder uriBuilder){
         var medicos = repository.saveAll(dados.stream().map(Medico::new).toList());
 
         // Uri criado para retornar o cabeçalho Location
@@ -55,7 +58,7 @@ public class MedicoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity detalhar(@PathVariable Long id){
+    public ResponseEntity<?> detalhar(@PathVariable Long id){
         var medico = repository.getReferenceById(id);
         // Criou um DTO para retornar todas as informações do medico após a consulta(MedicoDetalhamentoDto)
         return ResponseEntity.ok(new MedicoDetalhamentoDto(medico));
@@ -63,7 +66,7 @@ public class MedicoController {
 
     @PutMapping
     @Transactional
-    public ResponseEntity atualizar(@RequestBody @Valid MedicoAtualizacaoDto dados){
+    public ResponseEntity<?> atualizar(@RequestBody @Valid MedicoAtualizacaoDto dados){
         var medico = repository.getReferenceById(dados.id());
         medico.atualizarInformacoes(dados);
 
@@ -72,7 +75,7 @@ public class MedicoController {
 
     @DeleteMapping("/{id}")
     @Transactional
-    public ResponseEntity remover(@PathVariable Long id){
+    public ResponseEntity<?> remover(@PathVariable Long id){
         var medico = repository.getReferenceById(id);
         medico.setAtivo(false);
         repository.save(medico);
